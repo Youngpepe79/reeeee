@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stank Tank Ultimate Overlay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== TITLE ===== */
+.title {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #050505;
+  padding: 12px 36px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #2bff88, #00ff66);
+  box-shadow: 0 0 25px #2bff88, 0 0 50px rgba(184,76,255,.7);
+  text-shadow: 2px 2px 0 #b84cff;
+}
+
+/* ===== SUBTITLE ===== */
+.subtitle {
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 22px;
+  font-weight: 800;
+  color: #2bff88;
+  letter-spacing: 6px;
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%,100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+/* ===== OUTLINE BOXES ===== */
+.box {
+  position: absolute;
+  border-radius: 20px;
+  background: transparent;
+  border: 3px solid #2bff88;
+  box-shadow:
+    0 0 22px #2bff88,
+    inset 0 0 18px rgba(184,76,255,.6);
+  animation: pulse 2.2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 22px #2bff88; }
+  50% { box-shadow: 0 0 38px #b84cff; }
+}
+
+.game-frame {
+  top: 140px;
+  left: 3%;
+  width: 72%;
+  height: 68%;
+}
+
+.webcam {
+  bottom: 5%;
+  right: 3%;
+  width: 420px;
+  height: 240px;
+}
+
+/* ===== SMOKE ===== */
+.smoke {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(43,255,136,.35), transparent 70%);
+  filter: blur(60px);
+  animation: drift 20s linear infinite;
+  pointer-events: none;
+}
+
+.smoke.two {
+  animation-duration: 28s;
+  opacity: .5;
+}
+
+@keyframes drift {
+  from { transform: translate(-200px, 100px); }
+  to { transform: translate(1200px, -300px); }
+}
+
+/* ===== LIVE TAG ===== */
+.live {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  padding: 8px 18px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #2bff88;
+  border-radius: 10px;
+  border: 2px solid #b84cff;
+  box-shadow: 0 0 14px #b84cff;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+  <div class="title">STANK&nbsp;TANK</div>
+  <div class="subtitle">STANKY STREAMS</div>
+
+  <div class="live">🔴 LIVE</div>
+
+  <div class="box game-frame"></div>
+  <div class="box webcam"></div>
+
+  <!-- SMOKE LAYERS -->
+  <div class="smoke"></div>
+  <div class="smoke two"></div>
+
+</div>
+</body>
+</html>
